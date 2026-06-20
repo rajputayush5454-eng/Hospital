@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment | AI Care Hospital{% endblock %}
+
+{% block content %}
+
+<!-- Page banner -->
+<section class="page-banner">
+  <div class="container">
+    <h1 data-animate>Book Appointment</h1>
+    <nav aria-label="breadcrumb" data-animate>
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Book Appointment</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================= APPOINTMENT FORM ============================= -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- Info column -->
+      <div class="col-lg-4" data-animate>
+        <span class="eyebrow">Schedule a Visit</span>
+        <h2 class="section-title text-start">Request Your Appointment</h2>
+        <p>Fill out the form and our team will contact you shortly to confirm your appointment.
+          All fields are required.</p>
+
+        <ul class="appt-info-list">
+          <li><i class="fa-solid fa-phone"></i> <div><span>Call us</span><strong>+1 (800) 123-4567</strong></div></li>
+          <li><i class="fa-solid fa-truck-medical"></i> <div><span>Emergency</span><strong>+1 (800) 911-CARE</strong></div></li>
+          <li><i class="fa-regular fa-clock"></i> <div><span>Working Hours</span><strong>Mon &ndash; Sun, 24 Hours</strong></div></li>
+        </ul>
+      </div>
+
+      <!-- Form column -->
+      <div class="col-lg-8" data-animate>
+        <div class="form-card">
+          <!-- The form submits via JavaScript (fetch) to /submit-appointment -->
+          <form id="appointmentForm" novalidate>
+            <div class="row g-3">
+              <!-- Patient Name -->
+              <div class="col-md-6">
+                <label for="patient_name" class="form-label">Patient Name <span class="req">*</span></label>
+                <input type="text" class="form-control" id="patient_name" name="patient_name" required />
+              </div>
+              <!-- Age -->
+              <div class="col-md-3">
+                <label for="age" class="form-label">Age <span class="req">*</span></label>
+                <input type="number" min="0" max="120" class="form-control" id="age" name="age" required />
+              </div>
+              <!-- Gender -->
+              <div class="col-md-3">
+                <label for="gender" class="form-label">Gender <span class="req">*</span></label>
+                <select class="form-select" id="gender" name="gender" required>
+                  <option value="" selected disabled>Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <!-- Mobile -->
+              <div class="col-md-6">
+                <label for="mobile" class="form-label">Mobile Number <span class="req">*</span></label>
+                <input type="tel" class="form-control" id="mobile" name="mobile"
+                       pattern="[0-9+\-\s]{7,15}" placeholder="+1 234 567 8900" required />
+              </div>
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email Address <span class="req">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" required />
+              </div>
+              <!-- Department -->
+              <div class="col-md-6">
+                <label for="department" class="form-label">Department <span class="req">*</span></label>
+                <select class="form-select" id="department" name="department" required>
+                  <option value="" selected disabled>Select Department</option>
+                  {% for d in departments %}
+                  <option value="{{ d }}">{{ d }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <!-- Preferred Doctor -->
+              <div class="col-md-6">
+                <label for="doctor" class="form-label">Preferred Doctor <span class="req">*</span></label>
+                <select class="form-select" id="doctor" name="doctor" required>
+                  <option value="" selected disabled>Select Doctor</option>
+                  {% for doc in doctors %}
+                  <option value="{{ doc.name }}">{{ doc.name }} &mdash; {{ doc.specialization }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <!-- Date -->
+              <div class="col-md-6">
+                <label for="date" class="form-label">Appointment Date <span class="req">*</span></label>
+                <input type="date" class="form-control" id="date" name="date" required />
+              </div>
+              <!-- Time -->
+              <div class="col-md-6">
+                <label for="time" class="form-label">Appointment Time <span class="req">*</span></label>
+                <input type="time" class="form-control" id="time" name="time" required />
+              </div>
+              <!-- Symptoms -->
+              <div class="col-12">
+                <label for="symptoms" class="form-label">Symptoms / Reason for Visit <span class="req">*</span></label>
+                <textarea class="form-control" id="symptoms" name="symptoms" rows="4"
+                          placeholder="Briefly describe your symptoms or reason for the visit" required></textarea>
+              </div>
+              <!-- Submit -->
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-lg w-100" id="appointmentSubmit">
+                  <i class="fa-regular fa-calendar-check me-2"></i>Submit Appointment
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SUCCESS MODAL ============================= -->
+<!-- Bootstrap modal shown after a successful submission -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content success-modal">
+      <div class="modal-body text-center p-4 p-md-5">
+        <div class="success-check"><i class="fa-solid fa-check"></i></div>
+        <h3 class="mt-3" id="successModalLabel">Appointment Request Submitted Successfully!</h3>
+        <p class="mb-4">Thank you for choosing AI Care Hospital. Our team will contact you shortly to confirm your appointment.</p>
+        <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

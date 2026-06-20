@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}AI Care Hospital | Smart Healthcare Powered by Excellence{% endblock %}
+
+{% block content %}
+
+<!-- ============================= HERO ============================= -->
+<section class="hero"
+         style="background-image:linear-gradient(rgba(8,40,75,.78),rgba(10,110,189,.72)),url('{{ url_for('static', filename='images/hero.png') }}');">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="hero-badge" data-animate><i class="fa-solid fa-star me-2"></i>Smart Healthcare Powered by Excellence</span>
+      <h1 class="hero-title" data-animate>Welcome to AI Care Hospital</h1>
+      <p class="hero-subtitle" data-animate>Providing Quality Healthcare with Compassion and Excellence</p>
+      <div class="hero-buttons" data-animate>
+        <a href="{{ url_for('appointment') }}" class="btn btn-primary btn-lg btn-hero">
+          <i class="fa-regular fa-calendar-check me-2"></i>Book Appointment
+        </a>
+        <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg btn-hero">
+          Learn More <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FEATURE CARDS ============================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head text-center" data-animate>
+      <span class="eyebrow">Why AI Care</span>
+      <h2 class="section-title">Healthcare Built Around You</h2>
+      <p class="section-lead">Comprehensive, compassionate, and reliable medical services for every member of your family.</p>
+    </div>
+
+    <div class="row g-4">
+      {% set features = [
+        {'icon':'fa-user-doctor','title':'Expert Doctors','desc':'Board-certified specialists across every major medical discipline.'},
+        {'icon':'fa-truck-medical','title':'24/7 Emergency Care','desc':'Round-the-clock emergency response when every second counts.'},
+        {'icon':'fa-microscope','title':'Advanced Equipment','desc':'State-of-the-art technology for accurate diagnosis and treatment.'},
+        {'icon':'fa-hand-holding-heart','title':'Patient-Centered Care','desc':'Your comfort, dignity, and recovery are always our priority.'},
+        {'icon':'fa-hospital','title':'Modern Facilities','desc':'Clean, comfortable, and fully-equipped healthcare environments.'},
+        {'icon':'fa-shield-heart','title':'Trusted Healthcare','desc':'A legacy of trust built on safety, ethics, and excellence.'}
+      ] %}
+      {% for f in features %}
+      <div class="col-lg-4 col-md-6" data-animate>
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="fa-solid {{ f.icon }}"></i></div>
+          <h3 class="feature-title">{{ f.title }}</h3>
+          <p class="feature-desc">{{ f.desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================= STATISTICS ============================= -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      {% set stats = [
+        {'num':50000,'suffix':'+','label':'Patients Served','icon':'fa-users'},
+        {'num':120,'suffix':'+','label':'Doctors Available','icon':'fa-user-doctor'},
+        {'num':10,'suffix':'','label':'Medical Departments','icon':'fa-layer-group'},
+        {'num':25,'suffix':'+','label':'Years of Experience','icon':'fa-award'}
+      ] %}
+      {% for s in stats %}
+      <div class="col-lg-3 col-6" data-animate>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid {{ s.icon }}"></i></div>
+          <div class="stat-number" data-count="{{ s.num }}" data-suffix="{{ s.suffix }}">0</div>
+          <div class="stat-label">{{ s.label }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CTA ============================= -->
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-inner" data-animate>
+      <div>
+        <h2 class="cta-title">Ready to prioritize your health?</h2>
+        <p class="cta-text mb-0">Book an appointment with our specialists today &mdash; quick, easy, and secure.</p>
+      </div>
+      <a href="{{ url_for('appointment') }}" class="btn btn-light btn-lg cta-btn">
+        <i class="fa-regular fa-calendar-check me-2"></i>Book Appointment
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

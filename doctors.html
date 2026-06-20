@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Our Doctors | AI Care Hospital{% endblock %}
+
+{% block content %}
+
+<!-- Page banner -->
+<section class="page-banner">
+  <div class="container">
+    <h1 data-animate>Our Doctors</h1>
+    <nav aria-label="breadcrumb" data-animate>
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Doctors</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================= DOCTOR CARDS ============================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head text-center" data-animate>
+      <span class="eyebrow">Meet The Team</span>
+      <h2 class="section-title">Experienced Specialists, Dedicated Care</h2>
+      <p class="section-lead">Our doctors bring years of expertise and a genuine commitment to your health.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Loop over the DOCTORS list passed from Flask.
+           To add a new doctor, edit the DOCTORS list in app.py. -->
+      {% for doc in doctors %}
+      <div class="col-lg-4 col-md-6" data-animate>
+        <div class="doctor-card h-100">
+          <div class="doctor-photo">
+            <img src="{{ url_for('static', filename='images/' ~ doc.photo) }}"
+                 alt="Portrait of {{ doc.name }}, {{ doc.specialization }} specialist" />
+            {% if doc.available %}
+              <span class="availability available"><i class="fa-solid fa-circle"></i> Available</span>
+            {% else %}
+              <span class="availability busy"><i class="fa-solid fa-circle"></i> On Leave</span>
+            {% endif %}
+          </div>
+          <div class="doctor-body">
+            <h3 class="doctor-name">{{ doc.name }}</h3>
+            <p class="doctor-spec"><i class="fa-solid fa-stethoscope me-1"></i>{{ doc.specialization }}</p>
+            <p class="doctor-exp"><i class="fa-regular fa-clock me-1"></i>{{ doc.experience }} Experience</p>
+            <a href="{{ url_for('appointment') }}" class="btn btn-outline-primary btn-sm w-100">View Profile</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

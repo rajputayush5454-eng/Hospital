@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}About | AI Care Hospital{% endblock %}
+
+{% block content %}
+
+<!-- Page banner -->
+<section class="page-banner">
+  <div class="container">
+    <h1 data-animate>About Hospital</h1>
+    <nav aria-label="breadcrumb" data-animate>
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">About</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================= ABOUT US ============================= -->
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-animate>
+        <img src="{{ url_for('static', filename='images/about.png') }}"
+             alt="AI Care Hospital medical team in a modern hospital corridor"
+             class="img-fluid about-img" />
+      </div>
+      <div class="col-lg-6" data-animate>
+        <span class="eyebrow">About Us</span>
+        <h2 class="section-title text-start">Compassionate Care, Modern Medicine</h2>
+        <p class="section-lead text-start">
+          AI Care Hospital is a multi-specialty healthcare institution dedicated to delivering
+          quality medical services with compassion and precision. Our facilities combine advanced
+          medical technology with a warm, patient-first approach.
+        </p>
+        <p>
+          From routine check-ups to complex procedures, our experienced doctors, skilled nurses,
+          and support staff work together to ensure every patient receives safe, effective, and
+          affordable care. We invest continually in modern equipment, clean facilities, and ongoing
+          medical training so our community always has access to trusted healthcare.
+        </p>
+        <a href="{{ url_for('appointment') }}" class="btn btn-primary mt-2">
+          <i class="fa-regular fa-calendar-check me-2"></i>Book Appointment
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= MISSION & VISION ============================= -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6" data-animate>
+        <div class="mv-card h-100">
+          <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>To provide quality healthcare with compassion, innovation, and excellence &mdash;
+            making world-class medical care accessible to everyone we serve.</p>
+        </div>
+      </div>
+      <div class="col-md-6" data-animate>
+        <div class="mv-card h-100">
+          <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>To become a trusted and leading healthcare institution delivering world-class medical
+            services, powered by technology and driven by patient well-being.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= WHY CHOOSE US ============================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head text-center" data-animate>
+      <span class="eyebrow">Why Choose Us</span>
+      <h2 class="section-title">A Standard of Care You Can Trust</h2>
+    </div>
+    <div class="row g-4">
+      {% set reasons = [
+        {'icon':'fa-user-doctor','title':'Experienced Doctors'},
+        {'icon':'fa-microchip','title':'Modern Technology'},
+        {'icon':'fa-notes-medical','title':'Quality Treatment'},
+        {'icon':'fa-sack-dollar','title':'Affordable Services'},
+        {'icon':'fa-shield-heart','title':'Patient Safety'},
+        {'icon':'fa-hospital','title':'Advanced Facilities'}
+      ] %}
+      {% for r in reasons %}
+      <div class="col-lg-4 col-md-6" data-animate>
+        <div class="why-card h-100">
+          <span class="why-icon"><i class="fa-solid {{ r.icon }}"></i></span>
+          <h4 class="mb-0">{{ r.title }}</h4>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

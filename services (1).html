@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Services | AI Care Hospital{% endblock %}
+
+{% block content %}
+
+<!-- Page banner -->
+<section class="page-banner">
+  <div class="container">
+    <h1 data-animate>Our Services</h1>
+    <nav aria-label="breadcrumb" data-animate>
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Services</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================= SERVICE CARDS ============================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head text-center" data-animate>
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="section-title">Comprehensive Medical Services</h2>
+      <p class="section-lead">A full spectrum of specialties under one roof, supported by modern technology.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Loop over the SERVICES list passed from Flask.
+           To add a new service, edit the SERVICES list in app.py. -->
+      {% for s in services %}
+      <div class="col-lg-4 col-md-6" data-animate>
+        <div class="service-card h-100">
+          <div class="service-icon"><i class="fa-solid {{ s.icon }}"></i></div>
+          <h3 class="service-name">{{ s.name }}</h3>
+          <p class="service-desc">{{ s.desc }}</p>
+          <a href="{{ url_for('appointment') }}" class="service-link">
+            Learn More <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
